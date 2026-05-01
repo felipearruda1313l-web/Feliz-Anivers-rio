@@ -1,0 +1,362 @@
+```html id="4eg3xk"
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feliz Aniversário 💖</title>
+
+  <!-- Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Playfair+Display:wght@700&display=swap');
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      font-family:'Poppins',sans-serif;
+      background:linear-gradient(135deg,#1a0033,#330066);
+      color:white;
+
+      overflow-y:auto;
+      overflow-x:hidden;
+
+      min-height:100vh;
+    }
+
+    .screen{
+      width:100%;
+      min-height:100vh;
+
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+
+      transition:1s;
+      padding:20px;
+    }
+
+    .hidden{
+      display:none;
+    }
+
+    h1{
+      font-family:'Playfair Display',serif;
+      font-size:3rem;
+      margin-bottom:20px;
+      text-align:center;
+    }
+
+    .subtitle{
+      font-size:1.3rem;
+      margin-bottom:40px;
+      text-align:center;
+    }
+
+    .btn{
+      padding:18px 45px;
+      border:none;
+      border-radius:50px;
+      background:#ff3366;
+      color:white;
+      font-size:1.3rem;
+      cursor:pointer;
+      transition:0.3s;
+      box-shadow:0 10px 30px rgba(255,51,102,0.4);
+    }
+
+    .btn:hover{
+      transform:scale(1.08);
+      background:#ff6699;
+    }
+
+    .message{
+      max-width:750px;
+      background:rgba(255,255,255,0.08);
+      padding:40px;
+      border-radius:20px;
+      backdrop-filter:blur(10px);
+      text-align:center;
+      line-height:1.8;
+      font-size:1.15rem;
+
+      margin:40px 0;
+    }
+
+    .hearts{
+      font-size:2.3rem;
+      margin:15px 0;
+      animation:float 3s infinite ease-in-out;
+    }
+
+    @keyframes float{
+      0%,100%{
+        transform:translateY(0);
+      }
+
+      50%{
+        transform:translateY(-15px);
+      }
+    }
+
+    .music-control{
+      position:fixed;
+      bottom:20px;
+      right:20px;
+
+      background:rgba(0,0,0,0.4);
+
+      padding:10px 15px;
+
+      border-radius:30px;
+
+      cursor:pointer;
+
+      user-select:none;
+
+      z-index:999;
+    }
+
+    /* RESPONSIVO */
+    @media(max-width:768px){
+
+      h1{
+        font-size:2.2rem;
+      }
+
+      .subtitle{
+        font-size:1.1rem;
+      }
+
+      .message{
+        padding:25px;
+        font-size:1rem;
+      }
+
+      .btn{
+        font-size:1.1rem;
+        padding:15px 35px;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- TELA INICIAL -->
+  <div id="screen1" class="screen">
+
+    <h1 style="color:#ff99cc;">
+      Ei, Manu ✨
+    </h1>
+
+    <p class="subtitle">
+      Tem uma coisinha especial pra você hoje...
+    </p>
+
+    <button class="btn" onclick="startCelebration()">
+      Clique aqui 💖
+    </button>
+
+  </div>
+
+  <!-- TELA MENSAGEM -->
+  <div id="screen2" class="screen hidden">
+
+    <div class="message">
+
+      <h1>
+        Feliz Aniversário, Manu! 🎂🥳
+      </h1>
+
+      <div class="hearts">
+        💖💖💖
+      </div>
+
+      <p>
+        Hoje é um dia muito especial ou talvez não provavelmente vou te mandar isso antes do seu aniversário mas de qualquer forma tá valendo.
+      </p>
+
+      <br>
+
+      <p>
+        De verdade, eu espero que seu dia seja incrível, cheio de coisa boa, risada,
+		gente que você gosta e momentos que façam você se sentir especial do jeito que merece.
+      </p>
+
+      <br>
+
+      <p>
+        E também espero que esse novo ano da sua vida venha leve pra você,
+		com muita felicidade, conquistas, paz e tudo aquilo que você sonha, porque você merece viver coisas boas pra caralho.
+      </p>
+
+      <br>
+
+      <p>
+        Eu queria aproveitar hoje pra te falar uma coisa que eu venho sentindo de uns dias pra cá.
+      </p>
+
+      <br>
+
+      <p>
+        Eu percebi que você acabou se tornando alguém muito especial pra mim.
+      </p>
+
+      <br>
+	  
+      <p>
+       Do teu jeito, das nossas conversas, da forma como você consegue deixar qualquer momento melhor sem nem perceber.
+	   E quanto mais eu te conheço, mais eu percebo o quanto você é incrível.
+      </p>
+
+      <br>
+
+      <p>
+        Você virou aquela pessoa que eu penso durante o dia do nada,
+		que eu quero conversar mesmo sem ter assunto e que consegue me deixar nervoso e tranquilo ao mesmo tempo.
+      </p>
+
+      <br>
+	  
+	  <p>
+       Te desejo todo o amor e felicidade do mundo 💖
+      </p>
+
+      <br>
+
+      <strong>
+        Com carinho,<br>
+        Felipe 
+      </strong>
+
+    </div>
+
+  </div>
+
+  <!-- BOTÃO MÚSICA -->
+  <div class="music-control" id="musicBtn" onclick="toggleMusic()">
+    🎵 Lonely Day - SOAD
+  </div>
+
+  <!-- ÁUDIO -->
+  <audio id="birthdaySong" loop>
+    <source src="lonely-day.mpeg" type="audio/mpeg">
+  </audio>
+
+  <script>
+
+    const audio = document.getElementById("birthdaySong");
+    const musicBtn = document.getElementById("musicBtn");
+
+    let isPlaying = false;
+
+    function startCelebration(){
+
+      // esconder tela inicial
+      document.getElementById("screen1").classList.add("hidden");
+
+      // mostrar mensagem
+      document.getElementById("screen2").classList.remove("hidden");
+
+      // tocar música
+      audio.volume = 0.7;
+
+      audio.play()
+      .then(() => {
+
+        isPlaying = true;
+
+        musicBtn.innerHTML = "🎵 Lonely Day - SOAD (tocando)";
+
+      })
+      .catch((err) => {
+
+        console.log("Erro ao tocar música:", err);
+
+      });
+
+      // confetti
+      launchConfetti();
+
+      setTimeout(launchConfetti,600);
+      setTimeout(launchConfetti,1200);
+
+      // rolar suavemente pra mensagem
+      window.scrollTo({
+        top:document.body.scrollHeight,
+        behavior:"smooth"
+      });
+
+    }
+
+    function launchConfetti(){
+
+      confetti({
+        particleCount:200,
+        spread:90,
+        origin:{ y:0.6 }
+      });
+
+      confetti({
+        particleCount:100,
+        angle:60,
+        spread:70,
+        origin:{ x:0 }
+      });
+
+      confetti({
+        particleCount:100,
+        angle:120,
+        spread:70,
+        origin:{ x:1 }
+      });
+
+    }
+
+    function toggleMusic(){
+
+      if(isPlaying){
+
+        audio.pause();
+
+        musicBtn.innerHTML = "🎵 Play Lonely Day";
+
+      }else{
+
+        audio.play();
+
+        musicBtn.innerHTML = "🎵 Lonely Day - SOAD (tocando)";
+      }
+
+      isPlaying = !isPlaying;
+    }
+
+    // confetti leve contínuo
+    setInterval(() => {
+
+      if(!document.getElementById("screen2").classList.contains("hidden")){
+
+        confetti({
+          particleCount:35,
+          spread:40,
+          origin:{ y:0.8 }
+        });
+
+      }
+
+    },1000);
+
+  </script>
+
+</body>
+</html>
+```
